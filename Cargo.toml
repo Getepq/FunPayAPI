@@ -1,0 +1,10 @@
+[package]
+name = "funpay_api"
+description = "Unofficial API for interacting with FunPay.com"
+authors = ["Hayward <funpay_api@proton.me>"]
+license = "GPLv3"
+readme = "README.md"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

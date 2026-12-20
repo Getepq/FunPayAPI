@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "rust: fmt check",
+      "type": "process",
+      "command": "cargo",
+      "args": ["fmt", "--all", "--", "--check"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
+      "label": "rust: clippy",
+      "type": "process",
+      "command": "cargo",
+      "args": ["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$rustc"],
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
+      "label": "rust: build",
+      "type": "process",
+      "command": "cargo",
+      "args": ["build", "--all-targets", "--all-features"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": false },
+      "problemMatcher": ["$rustc"],
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
+      "label": "rust: test",
+      "type": "process",
+      "command": "cargo",
+      "args": ["test", "--all-features"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$rustc"],
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
+      "label": "rust: ci",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "rust: fmt check",
+        "rust: clippy",
+        "rust: build",
+        "rust: test"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always" }
+    }
+  ]
+}
