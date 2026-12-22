@@ -40,13 +40,26 @@
       "presentation": { "reveal": "always", "clear": true }
     },
     {
+      "label": "rust: doc",
+      "type": "process",
+      "command": "cargo",
+      "args": ["doc", "--no-deps", "--all-features", "--document-private-items"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "RUSTDOCFLAGS": "-D warnings" }
+      },
+      "problemMatcher": ["$rustc"],
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
       "label": "rust: ci",
       "dependsOrder": "sequence",
       "dependsOn": [
         "rust: fmt check",
         "rust: clippy",
         "rust: build",
-        "rust: test"
+        "rust: test",
+        "rust: doc"
       ],
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": [],

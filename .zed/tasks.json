@@ -40,8 +40,19 @@
     "hide": "never"
   },
   {
+    "label": "rust: doc",
+    "command": "cargo",
+    "args": ["doc", "--no-deps", "--all-features", "--document-private-items"],
+    "env": { "RUSTDOCFLAGS": "-D warnings" },
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
     "label": "rust: ci",
-    "command": "cargo fmt --all -- --check && cargo clippy --all-targets --all-features -- -D warnings && cargo build --all-targets --all-features && cargo test --all-features",
+    "command": "cargo fmt --all -- --check && cargo clippy --all-targets --all-features -- -D warnings && cargo build --all-targets --all-features && cargo test --all-features && RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --all-features --document-private-items",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
