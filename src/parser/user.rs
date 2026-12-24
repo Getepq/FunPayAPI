@@ -8,13 +8,13 @@ use serde::Deserialize;
 
 /// Application data embedded in the page's `data-app-data` attribute.
 #[derive(Debug, Deserialize)]
-pub(crate) struct AppData {
+pub struct AppData {
     /// ID of the authenticated user.
     #[serde(rename = "userId")]
-    pub(crate) user_id: u32,
+    pub user_id: u32,
     /// CSRF token used for authenticated requests.
     #[serde(rename = "csrf-token")]
-    pub(crate) csrf_token: String,
+    pub csrf_token: String,
 }
 
 /// Parses a FunPay user profile from an HTML document.
@@ -26,7 +26,7 @@ pub(crate) struct AppData {
 /// [`Error::MissingText`] if a required text value is empty,
 /// [`Error::FailedParseNumber`] if the review count is not a number, or
 /// [`Error::InvalidAvatarStyle`] if the avatar URL cannot be extracted.
-pub(crate) fn get_user(document: &Html) -> Result<UserProfile> {
+pub fn get_user(document: &Html) -> Result<UserProfile> {
     Ok(UserProfile {
         username: parse_username(document)?,
         registration_date: parse_registration_date(document)?,
@@ -43,7 +43,7 @@ pub(crate) fn get_user(document: &Html) -> Result<UserProfile> {
 /// Returns [`Error::MissingElement`] if the body element is absent,
 /// [`Error::MissingAttribute`] if the attribute is missing, or
 /// [`Error::FailedParseJson`] if the attribute is not valid JSON.
-pub(crate) fn parse_app_data(document: &Html) -> Result<AppData> {
+pub fn parse_app_data(document: &Html) -> Result<AppData> {
     let body = document
         .select(&APP_DATA)
         .next()

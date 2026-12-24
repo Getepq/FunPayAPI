@@ -9,10 +9,9 @@
 /// Panics if `$value` is not a valid CSS selector.
 macro_rules! selector {
     ($name:ident, $value:literal) => {
-        pub(crate) static $name: std::sync::LazyLock<scraper::Selector> =
-            std::sync::LazyLock::new(|| {
-                scraper::Selector::parse($value).expect(concat!("invalid CSS selector: ", $value))
-            });
+        pub static $name: std::sync::LazyLock<scraper::Selector> = std::sync::LazyLock::new(|| {
+            scraper::Selector::parse($value).expect(concat!("invalid CSS selector: ", $value))
+        });
     };
 }
 
