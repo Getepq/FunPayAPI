@@ -1,6 +1,6 @@
 /// Defines a lazily parsed CSS selector.
 ///
-/// Expands to a `pub(crate) static` of type `LazyLock<scraper::Selector>`
+/// Expands to a `pub static` of type `LazyLock<scraper::Selector>`
 /// named `$name`. The selector is parsed from the hardcoded `$value` on first
 /// access.
 ///
